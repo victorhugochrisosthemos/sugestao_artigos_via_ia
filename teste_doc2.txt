@@ -1,0 +1,143 @@
+#####Ramal IP não registra no terminal/softphone
+1.Os dados estão válidos? Cheque as seguintes questões:
+a.Login está correto?
+b.Senha está correta?
+c.Servidor SIP está correto?
+d.Porta SIP está correta?
+e.Saber se está registrando uma linha de operadora ou ramal IP de uma central, se for linha pode ser que tenha mais dados a serem registrados
+2.Terminal está configurado corretamente?
+a.Terminal está atualizado?
+b.O IP está estático?
+c.IP, máscara de rede,gateway, DNS primário e secundário estão corretos?
+d.Se for linha da Oi, configure também servidor sip, proxy, TLS (automático), SRTP (compulsory) e as devidas portas de servidor sip e proxy (5061 ou 5060)
+e.Se for linha da VIVO, é possível que tenha que configurar também o proxy
+f.O cabo ethernet que conecta o dispositivo na rede local está conectado na porta 'Internet' do aparelho? (Verificar se esse dispositivo tem essa estrutura de interface antes)
+g.Verifique se não há convergência de IP com o terminal (se tem mais de um dispositivo na rede usando o mesmo IP)
+3.Aplique os seguintes testes:
+a.Registre em um softphone para verificar se está funcional a linha/ramal
+b.Aplique um reset no terminal, configure dados de rede, conta sip e então reinicie o terminal
+c.Faça uma captura de rede e analise via wireshark
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+#####Dúvida/Especificação de centrais híbridas
+
+1.Sobre quantidade da ramais:
+
+a.Ramais IP
+
+-até 30 ramais IP: 
+
+Impacta 68i, a central precisa estar equipada com placa ICIP 30 e CODEC’s, cada CODEC libera o uso de 10 linhas e 10 ramais IP, o máximo possível são 3 CODEC’s, liberando 30 ramais e 30 linhas ao total
+
+-até 32 ramais IP:
+
+IAD 100
+
+-até 50 ramais IP:
+
+CIP 850, consegue gerar até 50 autenticações IP, isso significa que a quantidade de linhas e de ramais IP somados não pode ultrapassar 50
+
+-até 120 ramais IP: 
+
+Impacta 140, 220 e 300, a central precisa estar equipada com placa ICIP 30 ou a ICIP 60. 
+
+Se for placa ICIP 30, precisa também de CODEC’s, cada CODEC libera o uso de 10 linhas e 10 ramais IP, o máximo possível são 3 CODEC’s, liberando 30 ramais e 30 linhas ao total. 
+
+Se for placa ICIP 60, precisa também de CODEC, licenças e chave de hardware, cada CODEC libera 40 ramais e 10 linhas, o máximo possível são 3 CODEC’s, liberando 120 ramais IP e 30 linhas IP ao total.
+
+-até 250 ramais IP: 
+
+UnniTI 1000, UnniTI 2000 e UnniTI 3000.
+
+A UnniTI 1000 já vem com a possibilidade de usar 30 ramais IP e 10 linhas IP, para usar mais precisa adquirir licenças, podendo chegar até 250 ramais IP.
+
+b.Ramais analógicos
+
+-até 1 ramal analógico:
+
+IAD 100
+
+-até 8 ramais analógicos:
+
+CIP 850, essa central permite até 8 portas analógicas, ou seja, o máximo de linhas e ramais analógicos somados deve ser 8
+
+-até 12 ramais analógicos:
+
+Impacta 16
+
+-até 32 ramais analógicos:
+
+Impacta 40, 68i e UnniTI 1k
+
+-até 80 ramais analógicos:
+
+Impacta 140
+
+-até 96 ramais analógicos:
+
+UnniTI 2000
+
+-até 160 ramais analógicos:
+
+Impacta 220 e UnniTI 3000
+
+-até 240 ramais analógicos:
+
+Impacta 300
+
+2.Sobre linha E1
+
+a.Com 1 link
+
+impacta 68i, UnniTI 1000
+
+b.Com 2 links
+
+Impacta 140, Impacta 220, Impacta 300, UnniTI 200 e UnniTI 3000
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+#####Ramais analógicos não tocam
+
+1.Ligações entre ramais não toca?
+
+a.Fazer teste de ligar e mesmo não tocando, tentar atender e verificar se há conversação, se houver então é problema na fonte de alimentação e possível defeito nos capacitores também
+
+2.Somente ligações externas não tocam?
+
+a.Testar telefone analógico direto na linha analógica
+
+b.Testar juntores com configuração de sinalização híbrida, impedância 600 ohms linha curta, enviar a programação para a central e depois calibrar as linhas, e então testar
+
+c.Testar juntores em com sinalização time out
+
+d.Testar a tensão da linha com um multímetro em corrente contínua, em repouso a linha precisa estar entre 48 volts
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+#####Não consegue acessar a central
+
+1.É UnniTI, CIP 850 ou IAD 100?
+
+2.É Impacta?
+
+a.Tem placa ICIP?
+
+-IP WAN pode ser ouvido por qualquer ramal que digitar asterisc
+
+b.Impacta 40 precisa cuidar a posição dos jumpers CN27 e CN28, se o cabeamento for serial, precisam estar na posição 1-2, se o cabeamento for USB, então é posição 2-3
+
+c.Impacta 16 é somente cabe serial
+
+d.Não garantimos o coreto funcionamento se o cabo tiver conversor em sua extensão
+
+e.Cabeamento mini USB tipo A na central e USB tipo B no PC
+
+f.Executou como admin o ICTI?
+
+g.Está desativado firewall e antivírus no PC?
+
+h.Não pode ser Windows 11
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
