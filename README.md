@@ -13,3 +13,6 @@
 e então o texto é comparato com o nome dos artigos, os dois artigos que fazem mais sentido devem ser selecionados e mostrado<br> 
 na tela para o usuário.
 - Foi utilizado os seguintes modelos de IA offline: Whisper Large e Liqfit
+- Desafios percebidos:
+  - Temos que gerar métodos que aumentem o grau de assertividade na escolha dos artigos
+  - A transcrição está lenta, dependendo do hardware envolvido
